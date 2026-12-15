@@ -35,13 +35,119 @@ th.sortable-th.sort-active{background:#0f2d40 !important;}
   }
   body.lang-th .reader-inner p, body.lang-th .reader-inner li { line-height: 1.75; }
 
+
+  /* Clickable Brand -> Home */
+  .brand { cursor: pointer; }
+  .brand:hover { opacity: 0.92; }
+
+  /* Homepage Side-by-Side Layout */
+  .reader-inner:has(.home-page) { max-width: 1200px; }
+  .home-hero {
+    background: linear-gradient(135deg, #0F2942 0%, #1B4965 100%);
+    color: #ffffff; border-radius: 14px; padding: 22px 26px; margin-bottom: 22px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    box-shadow: 0 4px 16px rgba(15, 41, 66, 0.12);
+  }
+  .home-hero h1 {
+    margin: 0 0 6px 0; font-size: 24px; line-height: 1.25; color: #ffffff; border: none; padding: 0;
+  }
+  .home-hero-sub { font-size: 13.5px; color: rgba(255,255,255,0.84); margin: 0; }
+  .home-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .home-quick-btn {
+    border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.12);
+    color: #ffffff; font-size: 13px; font-weight: 600; padding: 7px 14px;
+    border-radius: 8px; cursor: pointer; transition: background 0.15s;
+  }
+  .home-quick-btn:hover { background: rgba(255,255,255,0.22); }
+  .home-quick-btn.primary { background: #ffffff; color: #0F2942; border-color: #ffffff; }
+  .home-quick-btn.primary:hover { background: #EBF4FA; }
+
+  .home-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start;
+  }
+  @media (max-width: 880px) {
+    .home-grid { grid-template-columns: 1fr; }
+  }
+  .home-panel {
+    background: #ffffff; border: 1px solid #E2E8F0; border-radius: 12px;
+    overflow: hidden; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+  .home-panel-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 18px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0;
+  }
+  .home-panel-title {
+    font-size: 15.5px; font-weight: 700; color: #0F2942; margin: 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .home-panel-badge {
+    font-size: 11.5px; font-weight: 600; color: #1B4965; background: #E0F2FE;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .home-panel-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+  /* Home CLO Cards */
+  .home-clo-card {
+    border: 1px solid #E2E8F0; border-radius: 9px; overflow: hidden; background: #ffffff;
+  }
+  .home-clo-hdr {
+    display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #FAFCFF;
+  }
+  .home-clo-hdr:hover { background: #F0F7FF; }
+  .home-clo-toggle {
+    border: none; background: transparent; color: #475569; font-size: 13px;
+    width: 24px; height: 24px; border-radius: 6px; cursor: pointer; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .home-clo-toggle:hover { background: #E2E8F0; color: #0F2942; }
+  .home-clo-jump {
+    flex: 1; border: none; background: transparent; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 13.5px; font-weight: 600; color: #0F2942; padding: 2px 4px;
+  }
+  .home-clo-subs {
+    border-top: 1px solid #EEF2F6; padding: 6px 10px 8px 14px;
+    display: flex; flex-direction: column; gap: 4px; background: #ffffff;
+  }
+  .home-clo-subs.hidden { display: none; }
+  .home-sub-row { display: flex; align-items: flex-start; gap: 8px; padding: 3px 4px; border-radius: 6px; }
+  .home-sub-row:hover { background: #F1F5F9; }
+  .home-sub-btn {
+    border: none; background: transparent; text-align: left; cursor: pointer;
+    font-size: 12.8px; color: #334155; padding: 0; line-height: 1.45; flex: 1;
+  }
+  .home-sub-btn:hover { color: #0369A1; text-decoration: underline; }
+
+  /* Home Chapter Cards */
+  .home-ch-card {
+    width: 100%; border: 1px solid #E2E8F0; border-radius: 9px; background: #ffffff;
+    padding: 11px 14px; text-align: left; cursor: pointer;
+    display: flex; align-items: flex-start; gap: 12px; transition: all 0.14s ease;
+  }
+  .home-ch-card:hover {
+    border-color: #38BDF8; background: #F0F9FF; transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
+  }
+  .home-ch-num {
+    flex-shrink: 0; min-width: 54px; text-align: center; font-size: 11.5px; font-weight: 700;
+    color: #0F2942; background: #E2E8F0; padding: 4px 8px; border-radius: 6px; margin-top: 1px;
+  }
+  .home-ch-card.is-core .home-ch-num { background: #DBEAFE; color: #1E40AF; }
+  .home-ch-info { flex: 1; min-width: 0; }
+  .home-ch-title { font-size: 14px; font-weight: 600; color: #0F172A; line-height: 1.35; }
+  .home-ch-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .home-ch-pill {
+    font-size: 11px; font-weight: 600; color: #0369A1; background: #E0F2FE;
+    padding: 1px 7px; border-radius: 999px;
+  }
+
 </style>
 </head>
 <body>
 <div class="app-shell">
   <header class="topbar">
     <button type="button" class="menu-btn" id="menuToggleBtn">☰ CLOs</button>
-    <div class="brand">
+    <div class="brand" id="brandHomeBtn" title="Back to Homepage">
       <span id="brandTitle">Diabetes Mellitus Reader</span>
       <span class="brand-sub" id="brandSub">2026 ADA · DiPiro · Thai CPG 2023 · 10 CLOs</span>
     </div>
@@ -124,6 +230,17 @@ const UI_STR = {
     summaryLabel: (d, t, p) => `${d}/${t} Sub-CLOs (${p}%)`,
     morePills: n => `+${n} more`,
     switchedToast: "Switched to English",
+    homeNav: "🏠 Home (CLO & Chapters)",
+    homeHeroTitle: "Diabetes Mellitus Self-Study Guide",
+    homeHeroSub: "2026 ADA · DiPiro · Thai CPG 2023 — Select a CLO or Chapter side-by-side to begin.",
+    homeGuideBtn: "How to Use Guide",
+    homeRefsBtn: "Primary References",
+    homeCloHeading: "Browse by CLO",
+    homeChHeading: "Browse by Chapter",
+    homeChBadge: "10 Chapters",
+    chBadgeIntro: "Intro",
+    chBadgeRefs: "Refs",
+    chBadgePrefix: "Ch. ",
   },
   th: {
     brandTitle: "คู่มือเรียนโรคเบาหวาน",
@@ -149,6 +266,17 @@ const UI_STR = {
     summaryLabel: (d, t, p) => `${d}/${t} Sub-CLOs (${p}%)`,
     morePills: n => `+อีก ${n}`,
     switchedToast: "เปลี่ยนเป็นภาษาไทยแล้ว",
+    homeNav: "🏠 หน้าหลัก (CLO และบทเรียน)",
+    homeHeroTitle: "คู่มือเรียนด้วยตนเอง: โรคเบาหวาน",
+    homeHeroSub: "ADA 2026 · DiPiro · แนวทางเวชปฏิบัติฯ ไทย 2566 — เลือกเรียนตาม CLO หรือตามบทเรียนได้ทันที",
+    homeGuideBtn: "วิธีการใช้งานคู่มือ",
+    homeRefsBtn: "เอกสารอ้างอิงหลัก",
+    homeCloHeading: "เลือกเรียนตาม CLO",
+    homeChHeading: "เลือกเรียนตามบทเรียน",
+    homeChBadge: "10 บทเรียน",
+    chBadgeIntro: "บทนำ",
+    chBadgeRefs: "อ้างอิง",
+    chBadgePrefix: "บทที่ ",
   }
 };
 
@@ -174,7 +302,7 @@ function buildSubs(lang) {
 let state = {
   lang: "en", // "en" or "th"
   sidebarMode: "clo",
-  currentChapterId: "intro",
+  currentChapterId: "home",
   currentAnchorId: null,
   currentJumpLabel: null,
   expandedClos: new Set(["1", "2"]),
@@ -259,7 +387,9 @@ function renderSidebar() {
 
   if (state.sidebarMode === "chapter") {
     cloTools.style.display = "none";
-    container.innerHTML = APP_DATA.chapters.map(ch => {
+    const homeActive = state.currentChapterId === "home" ? " active" : "";
+    const homeBtn = `<button type="button" class="ch-nav-item${homeActive}" data-go-home="1">${escapeHtml(s.homeNav)}</button>`;
+    container.innerHTML = homeBtn + APP_DATA.chapters.map(ch => {
       const active = ch.id === state.currentChapterId ? " active" : "";
       const label = state.lang === "th" ? (ch.short_title_th || ch.short_title) : ch.short_title;
       return `<button type="button" class="ch-nav-item${active}" data-ch-jump="${ch.id}">${escapeHtml(label)}</button>`;
@@ -269,7 +399,9 @@ function renderSidebar() {
 
   cloTools.style.display = "flex";
   const tree = getCloTree(state.lang);
-  let html = `<div class="clo-group"><div class="clo-header-row"><button type="button" class="clo-title-btn" style="padding-left:12px;" data-ch-jump="ch1"><span>${escapeHtml(s.intro)}</span></button></div></div>`;
+  const homeCls = state.currentChapterId === "home" ? " style=\"padding-left:12px;background:#E0F2FE;color:#0F2942;font-weight:700;\"" : " style=\"padding-left:12px;\"";
+  let html = `<div class="clo-group"><div class="clo-header-row"><button type="button" class="clo-title-btn"${homeCls} data-go-home="1"><span>${escapeHtml(s.homeNav)}</span></button></div></div>`;
+  html += `<div class="clo-group"><div class="clo-header-row"><button type="button" class="clo-title-btn" style="padding-left:12px;" data-ch-jump="ch1"><span>${escapeHtml(s.intro)}</span></button></div></div>`;
   for (const clo of tree) {
     const isOpen = state.expandedClos.has(clo.clo_num);
     const firstSub = clo.subs[0];
@@ -300,6 +432,121 @@ function renderSidebar() {
   }
   html += `<div class="clo-group"><div class="clo-header-row"><button type="button" class="clo-title-btn" style="padding-left:12px;" data-ch-jump="refs"><span>${escapeHtml(s.refs)}</span></button></div></div>`;
   container.innerHTML = html;
+}
+
+function renderHome(preserveScrollTop) {
+  state.currentChapterId = "home";
+  state.currentAnchorId = null;
+  state.currentJumpLabel = null;
+  state.activeCloRowId = null;
+
+  const s = t();
+  const tree = getCloTree(state.lang);
+
+  // Build CLO side-by-side column
+  let cloCardsHtml = "";
+  for (const clo of tree) {
+    const isOpen = state.expandedClos.has(clo.clo_num);
+    const firstSub = clo.subs[0];
+    const cloAnchor = (clo.clo_num === "1" || clo.clo_num === "3" || clo.clo_num === "5") ? "" : (clo.clo_num === "6" ? "sec_4_3" : firstSub.anchor_id);
+    const totalInClo = clo.subs.length;
+    const doneInClo = clo.subs.filter(sub => state.masteredIds.has(`sub_${sub.sub_num}`)).length;
+    let subsHtml = "";
+    for (const sub of clo.subs) {
+      const subId = `sub_${sub.sub_num}`;
+      const checked = state.masteredIds.has(subId) ? " checked" : "";
+      subsHtml += `<div class="home-sub-row">
+        <input type="checkbox" class="l3-check" data-check-id="${subId}"${checked} aria-label="Mark Sub-CLO ${sub.sub_num} reviewed">
+        <button type="button" class="home-sub-btn" data-row-id="${subId}" data-jump-ch="${sub.ch_id}" data-jump-anchor="${sub.anchor_id}" data-jump-label="CLO ${sub.sub_num} — ${escapeHtml(sub.sub_name)}">
+          <strong>${sub.sub_num}</strong> ${escapeHtml(sub.sub_name)}
+        </button>
+      </div>`;
+    }
+    cloCardsHtml += `<div class="home-clo-card">
+      <div class="home-clo-hdr">
+        <button type="button" class="home-clo-toggle" data-home-clo-toggle="${clo.clo_num}" aria-label="Toggle CLO ${clo.clo_num}">${isOpen ? "▾" : "▸"}</button>
+        <button type="button" class="home-clo-jump" data-jump-ch="${firstSub.ch_id}" data-jump-anchor="${cloAnchor}" data-jump-label="CLO ${clo.clo_num}: ${escapeHtml(clo.clo_name)}">
+          <span>CLO ${clo.clo_num}: ${escapeHtml(clo.clo_name)}</span>
+          <span class="clo-count">${doneInClo}/${totalInClo}</span>
+        </button>
+      </div>
+      <div class="home-clo-subs${isOpen ? "" : " hidden"}">${subsHtml}</div>
+    </div>`;
+  }
+
+  // Build Chapter side-by-side column
+  let chCardsHtml = "";
+  for (const ch of APP_DATA.chapters) {
+    const chTitle = state.lang === "th" ? (ch.title_th || ch.title) : ch.title;
+    const isCore = ch.id.startsWith("ch");
+    let badge = s.chBadgeIntro;
+    if (ch.id === "refs") badge = s.chBadgeRefs;
+    else if (isCore) badge = s.chBadgePrefix + ch.id.replace("ch", "");
+
+    // Clean duplicate "Chapter N: " / "บทที่ N: " prefix in card title since badge shows it
+    const cleanTitle = chTitle.replace(/^(Chapter\s+\d+:\s*|บทที่\s+\d+:\s*)/i, "");
+    const pills = (APP_DATA.chClos[ch.id] || []);
+    const cloNums = Array.from(new Set(pills.map(p => {
+      const m = String(p).match(/CLO\s*(\d+)/i);
+      return m ? `CLO ${m[1]}` : p;
+    })));
+    const pillsHtml = cloNums.length
+      ? `<div class="home-ch-pills">${cloNums.map(p => `<span class="home-ch-pill">${escapeHtml(p)}</span>`).join("")}</div>`
+      : "";
+
+    chCardsHtml += `<button type="button" class="home-ch-card${isCore ? " is-core" : ""}" data-ch-jump="${ch.id}">
+      <span class="home-ch-num">${escapeHtml(badge)}</span>
+      <div class="home-ch-info">
+        <div class="home-ch-title">${escapeHtml(cleanTitle)}</div>
+        ${pillsHtml}
+      </div>
+    </button>`;
+  }
+
+  const totalSubs = buildSubs(state.lang).length;
+  document.getElementById("chapterContainer").innerHTML = `
+    <div class="home-page">
+      <section class="home-hero">
+        <div>
+          <h1>${escapeHtml(s.homeHeroTitle)}</h1>
+          <p class="home-hero-sub">${escapeHtml(s.homeHeroSub)}</p>
+        </div>
+        <div class="home-hero-actions">
+          <button type="button" class="home-quick-btn primary" data-ch-jump="intro">${escapeHtml(s.homeGuideBtn)}</button>
+          <button type="button" class="home-quick-btn" data-ch-jump="refs">${escapeHtml(s.homeRefsBtn)}</button>
+        </div>
+      </section>
+
+      <div class="home-grid">
+        <section class="home-panel">
+          <div class="home-panel-hdr">
+            <h2 class="home-panel-title">${escapeHtml(s.homeCloHeading)} <span class="home-panel-badge">10 CLOs · ${totalSubs} Sub-CLOs</span></h2>
+            <div>
+              <button type="button" class="mini-btn" data-home-expand="1">${escapeHtml(s.expand)}</button>
+              <button type="button" class="mini-btn" data-home-collapse="1">${escapeHtml(s.collapse)}</button>
+            </div>
+          </div>
+          <div class="home-panel-body">${cloCardsHtml}</div>
+        </section>
+
+        <section class="home-panel">
+          <div class="home-panel-hdr">
+            <h2 class="home-panel-title">${escapeHtml(s.homeChHeading)} <span class="home-panel-badge">${escapeHtml(s.homeChBadge)}</span></h2>
+          </div>
+          <div class="home-panel-body">${chCardsHtml}</div>
+        </section>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("jumpBanner").classList.add("hidden");
+  const footer = document.querySelector(".chapter-footer");
+  if (footer) footer.style.display = "none";
+
+  renderSidebar();
+  const pane = document.getElementById("readerPane");
+  if (pane) pane.scrollTop = typeof preserveScrollTop === "number" ? preserveScrollTop : 0;
+  closeMobileSidebar();
 }
 
 function renderChapter(chId, scrollAnchorId, jumpBannerLabel, activeRowId, preserveScrollTop) {
@@ -344,6 +591,8 @@ function renderChapter(chId, scrollAnchorId, jumpBannerLabel, activeRowId, prese
     banner.classList.add("hidden");
   }
 
+  const footer = document.querySelector(".chapter-footer");
+  if (footer) footer.style.display = "";
   document.getElementById("prevChBtn").disabled = idx <= 0;
   document.getElementById("nextChBtn").disabled = idx >= APP_DATA.chapters.length - 1;
 
@@ -384,7 +633,11 @@ function setLanguage(newLang) {
     const found = buildSubs(state.lang).find(x => x.id === state.activeCloRowId);
     if (found) nextLabel = `CLO ${found.sub_num} — ${found.sub_name}`;
   }
-  renderChapter(state.currentChapterId, state.currentAnchorId, nextLabel, state.activeCloRowId, prevScroll);
+  if (state.currentChapterId === "home") {
+    renderHome(prevScroll);
+  } else {
+    renderChapter(state.currentChapterId, state.currentAnchorId, nextLabel, state.activeCloRowId, prevScroll);
+  }
   showToast(t().switchedToast);
 }
 
@@ -396,6 +649,9 @@ function closeMobileSidebar() {
   document.getElementById("sidebar").classList.remove("open");
   document.getElementById("mobileOverlay").classList.remove("open");
 }
+
+// Brand click -> Home
+document.getElementById("brandHomeBtn").addEventListener("click", () => renderHome());
 
 // Language switch listeners
 document.getElementById("langEnBtn").addEventListener("click", () => setLanguage("en"));
@@ -426,6 +682,10 @@ document.getElementById("collapseAllBtn").addEventListener("click", () => {
 });
 
 document.getElementById("sidebarContent").addEventListener("click", (e) => {
+  if (e.target.closest("[data-go-home]")) {
+    renderHome();
+    return;
+  }
   const cloToggle = e.target.closest("[data-clo-toggle]");
   if (cloToggle) {
     const cn = cloToggle.getAttribute("data-clo-toggle");
@@ -450,16 +710,23 @@ document.getElementById("sidebarContent").addEventListener("click", (e) => {
   }
 });
 
-document.getElementById("sidebarContent").addEventListener("change", (e) => {
+function handleCheckToggle(e) {
   if (e.target.matches("[data-check-id]")) {
     const id = e.target.getAttribute("data-check-id");
     if (e.target.checked) state.masteredIds.add(id);
     else state.masteredIds.delete(id);
     saveProgress();
     updateProgressUI();
-    renderSidebar();
+    if (state.currentChapterId === "home") {
+      const pane = document.getElementById("readerPane");
+      renderHome(pane ? pane.scrollTop : 0);
+    } else {
+      renderSidebar();
+    }
   }
-});
+}
+document.getElementById("sidebarContent").addEventListener("change", handleCheckToggle);
+document.getElementById("chapterContainer").addEventListener("change", handleCheckToggle);
 
 document.getElementById("markJumpedDoneBtn").addEventListener("click", () => {
   if (!state.activeCloRowId) return;
@@ -474,6 +741,42 @@ document.getElementById("markJumpedDoneBtn").addEventListener("click", () => {
 });
 
 document.getElementById("chapterContainer").addEventListener("click", (e) => {
+  const homeCloToggle = e.target.closest("[data-home-clo-toggle]");
+  if (homeCloToggle) {
+    const cn = homeCloToggle.getAttribute("data-home-clo-toggle");
+    if (state.expandedClos.has(cn)) state.expandedClos.delete(cn);
+    else state.expandedClos.add(cn);
+    const pane = document.getElementById("readerPane");
+    renderHome(pane ? pane.scrollTop : 0);
+    return;
+  }
+  if (e.target.closest("[data-home-expand]")) {
+    getCloTree(state.lang).forEach(c => state.expandedClos.add(c.clo_num));
+    const pane = document.getElementById("readerPane");
+    renderHome(pane ? pane.scrollTop : 0);
+    return;
+  }
+  if (e.target.closest("[data-home-collapse]")) {
+    state.expandedClos.clear();
+    const pane = document.getElementById("readerPane");
+    renderHome(pane ? pane.scrollTop : 0);
+    return;
+  }
+  const chJump = e.target.closest("[data-ch-jump]");
+  if (chJump) {
+    renderChapter(chJump.getAttribute("data-ch-jump"), null, null, null);
+    return;
+  }
+  const jumpBtn = e.target.closest("[data-jump-ch]");
+  if (jumpBtn) {
+    renderChapter(
+      jumpBtn.getAttribute("data-jump-ch"),
+      jumpBtn.getAttribute("data-jump-anchor"),
+      jumpBtn.getAttribute("data-jump-label"),
+      jumpBtn.getAttribute("data-row-id")
+    );
+    return;
+  }
   const scBtn = e.target.closest("[data-sc-toggle]");
   if (scBtn) {
     const num = scBtn.getAttribute("data-sc-toggle");
@@ -629,7 +932,7 @@ loadLang();
 loadProgress();
 applyStaticUI();
 updateProgressUI();
-renderChapter("intro", null, null, null);
+renderHome();
 
 </script>
 </body>
